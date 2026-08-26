@@ -1,0 +1,11 @@
+<section>
+  <h2>Наші товари</h2>
+
+  <app-product-card
+    [name]="'Ноутбук ASUS'"
+    [price]="25000"
+    (bought)="addToCart()">
+  </app-product-card>
+
+  <p class="message">{{ message }}</p>
+</section>

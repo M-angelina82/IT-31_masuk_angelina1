@@ -1,0 +1,10 @@
+section {
+  padding: 30px;
+  text-align: center;
+}
+
+.message {
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 20px;
+}
