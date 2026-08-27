@@ -1,0 +1,78 @@
+<div class="container">
+
+  <h1>Каталог фільмів</h1>
+
+  <p class="counter">
+    Всього фільмів: {{ movies.length }}
+  </p>
+
+  <div class="form">
+
+    <h2>Додати фільм</h2>
+
+    <input
+      type="text"
+      placeholder="Назва фільму"
+      [(ngModel)]="newTitle"
+    >
+
+    <input
+      type="number"
+      placeholder="Рік"
+      [(ngModel)]="newYear"
+    >
+
+    <input
+      type="number"
+      placeholder="Рейтинг"
+      min="1"
+      max="10"
+      [(ngModel)]="newRating"
+    >
+
+    <button
+      (click)="addMovie()"
+      [disabled]="newTitle.trim() === ''"
+    >
+      Додати фільм
+    </button>
+
+  </div>
+
+  <div class="movies">
+
+    <div
+      class="movie"
+      *ngFor="let movie of movies; let i = index"
+      [ngClass]="{
+        'high': movie.rating >= 8,
+        'medium': movie.rating >= 5 && movie.rating <= 7,
+        'low': movie.rating >= 1 && movie.rating <= 4
+      }"
+    >
+
+      <h2>{{ movie.title }}</h2>
+
+      <p>Рік: {{ movie.year }}</p>
+
+      <p>Рейтинг: {{ movie.rating }}/10</p>
+
+      <p
+        class="recommended"
+        *ngIf="movie.rating >= 8"
+      >
+        Рекомендовано
+      </p>
+
+      <button
+        class="delete-button"
+        (click)="deleteMovie(i)"
+      >
+        Видалити
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
