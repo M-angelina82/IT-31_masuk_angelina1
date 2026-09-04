@@ -2,76 +2,80 @@
 
   <h1>Каталог фільмів</h1>
 
-  <p class="counter">
-    Всього фільмів: {{ movies.length }}
-  </p>
+  <div class="form-block">
 
-  <div class="form">
+    <h2>Додати новий фільм</h2>
 
-    <h2>Додати фільм</h2>
+    <form (ngSubmit)="addMovie()">
 
-    <input
-      type="text"
-      placeholder="Назва фільму"
-      [(ngModel)]="newTitle"
-    >
+      <div class="form-group">
+        <label for="title">Назва:</label>
 
-    <input
-      type="number"
-      placeholder="Рік"
-      [(ngModel)]="newYear"
-    >
+        <input
+          id="title"
+          type="text"
+          name="title"
+          [(ngModel)]="title"
+          placeholder="Введіть назву фільму"
+          required
+        >
+      </div>
 
-    <input
-      type="number"
-      placeholder="Рейтинг"
-      min="1"
-      max="10"
-      [(ngModel)]="newRating"
-    >
+      <div class="form-group">
+        <label for="year">Рік:</label>
 
-    <button
-      (click)="addMovie()"
-      [disabled]="newTitle.trim() === ''"
-    >
-      Додати фільм
-    </button>
+        <input
+          id="year"
+          type="number"
+          name="year"
+          [(ngModel)]="year"
+          placeholder="Введіть рік"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="rating">Рейтинг:</label>
+
+        <input
+          id="rating"
+          type="number"
+          name="rating"
+          [(ngModel)]="rating"
+          placeholder="Введіть рейтинг"
+          min="0"
+          max="10"
+          required
+        >
+      </div>
+
+      <button type="submit">
+        Додати фільм
+      </button>
+
+    </form>
 
   </div>
 
-  <div class="movies">
+  <h2>Список фільмів</h2>
 
-    <div
-      class="movie"
-      *ngFor="let movie of movies; let i = index"
-      [ngClass]="{
-        'high': movie.rating >= 8,
-        'medium': movie.rating >= 5 && movie.rating <= 7,
-        'low': movie.rating >= 1 && movie.rating <= 4
-      }"
+  <div
+    class="movie-card"
+    *ngFor="let movie of movies"
+  >
+
+    <h3>{{ movie.title }}</h3>
+
+    <p>Рік: {{ movie.year }}</p>
+
+    <p>Рейтинг: {{ movie.rating }}</p>
+
+    <button
+      type="button"
+      (click)="removeMovie(movie.id)"
     >
-
-      <h2>{{ movie.title }}</h2>
-
-      <p>Рік: {{ movie.year }}</p>
-
-      <p>Рейтинг: {{ movie.rating }}/10</p>
-
-      <p
-        class="recommended"
-        *ngIf="movie.rating >= 8"
-      >
-        Рекомендовано
-      </p>
-
-      <button
-        class="delete-button"
-        (click)="deleteMovie(i)"
-      >
-        Видалити
-      </button>
-
-    </div>
+      Видалити
+    </button>
 
   </div>
 

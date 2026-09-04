@@ -1,56 +1,47 @@
 import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-
-interface Movie {
-  title: string;
-  year: number;
-  rating: number;
-}
+import { FormsModule } from '@angular/forms';
+import { MovieService, Movie } from './services/movie';
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule, CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
 
-  movies: Movie[] = [
-    { title: 'Interstellar', year: 2014, rating: 9 },
-    { title: 'Avatar', year: 2009, rating: 8 },
-    { title: 'Titanic', year: 1997, rating: 7 }
-  ];
+  title = '';
+  year: number | null = null;
+  rating: number | null = null;
 
-  newTitle: string = '';
-  newYear: number | null = null;
-  newRating: number | null = null;
+  constructor(private movieService: MovieService) {}
+
+  get movies(): Movie[] {
+    return this.movieService.getMovies();
+  }
 
   addMovie(): void {
     if (
-      this.newTitle.trim() === '' ||
-      this.newYear === null ||
-      this.newRating === null
+      this.title.trim() === '' ||
+      this.year === null ||
+      this.rating === null
     ) {
       return;
     }
 
-    this.movies.push({
-      title: this.newTitle.trim(),
-      year: this.newYear,
-      rating: this.newRating
-    });
+    this.movieService.addMovie(
+      this.title,
+      this.year,
+      this.rating
+    );
 
-    this.clearForm();
+    this.title = '';
+    this.year = null;
+    this.rating = null;
   }
 
-  clearForm(): void {
-    this.newTitle = '';
-    this.newYear = null;
-    this.newRating = null;
-  }
-
-  deleteMovie(index: number): void {
-    this.movies.splice(index, 1);
+  removeMovie(id: number): void {
+    this.movieService.removeMovie(id);
   }
 }
