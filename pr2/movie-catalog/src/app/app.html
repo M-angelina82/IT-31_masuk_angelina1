@@ -1,82 +1,9 @@
-<div class="container">
+<nav>
+  <a routerLink="/">Головна</a>
+  <a routerLink="/about">Про сайт</a>
+  <a routerLink="/movies">Фільми</a>
+</nav>
 
-  <h1>Каталог фільмів</h1>
-
-  <div class="form-block">
-
-    <h2>Додати новий фільм</h2>
-
-    <form (ngSubmit)="addMovie()">
-
-      <div class="form-group">
-        <label for="title">Назва:</label>
-
-        <input
-          id="title"
-          type="text"
-          name="title"
-          [(ngModel)]="title"
-          placeholder="Введіть назву фільму"
-          required
-        >
-      </div>
-
-      <div class="form-group">
-        <label for="year">Рік:</label>
-
-        <input
-          id="year"
-          type="number"
-          name="year"
-          [(ngModel)]="year"
-          placeholder="Введіть рік"
-          required
-        >
-      </div>
-
-      <div class="form-group">
-        <label for="rating">Рейтинг:</label>
-
-        <input
-          id="rating"
-          type="number"
-          name="rating"
-          [(ngModel)]="rating"
-          placeholder="Введіть рейтинг"
-          min="0"
-          max="10"
-          required
-        >
-      </div>
-
-      <button type="submit">
-        Додати фільм
-      </button>
-
-    </form>
-
-  </div>
-
-  <h2>Список фільмів</h2>
-
-  <div
-    class="movie-card"
-    *ngFor="let movie of movies"
-  >
-
-    <h3>{{ movie.title }}</h3>
-
-    <p>Рік: {{ movie.year }}</p>
-
-    <p>Рейтинг: {{ movie.rating }}</p>
-
-    <button
-      type="button"
-      (click)="removeMovie(movie.id)"
-    >
-      Видалити
-    </button>
-
-  </div>
-
-</div>
+<main>
+  <router-outlet></router-outlet>
+</main>
