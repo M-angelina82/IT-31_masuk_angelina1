@@ -1,9 +1,10 @@
+```html
 <div *ngIf="movie; else notFound">
   <h1>{{ movie.title }}</h1>
 
-  <p>Рік: {{ movie.year }}</p>
+  <p>Режисер: {{ movie.director }}</p>
 
-  <p>Рейтинг: {{ movie.rating }}/10</p>
+  <p>Опис: {{ movie.description }}</p>
 
   <a routerLink="/movies">Назад до списку</a>
 </div>
@@ -13,3 +14,4 @@
 
   <a routerLink="/movies">Назад до списку</a>
 </ng-template>
+```

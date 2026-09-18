@@ -3,8 +3,8 @@ import { Injectable, signal } from '@angular/core';
 export interface Movie {
   id: number;
   title: string;
-  year: number;
-  rating: number;
+  director: string;
+  description: string;
 }
 
 @Injectable({
@@ -16,28 +16,32 @@ export class MovieService {
     {
       id: 1,
       title: 'Interstellar',
-      year: 2014,
-      rating: 9
+      director: 'Christopher Nolan',
+      description: 'Науково-фантастичний фільм про космічну подорож та пошук нового дому для людства.'
     },
     {
       id: 2,
       title: 'Avatar',
-      year: 2009,
-      rating: 8
+      director: 'James Cameron',
+      description: 'Науково-фантастичний фільм про планету Пандора та її мешканців.'
     },
     {
       id: 3,
       title: 'Titanic',
-      year: 1997,
-      rating: 7
+      director: 'James Cameron',
+      description: 'Драматичний фільм про кохання двох людей на борту легендарного корабля.'
     }
   ]);
 
-  getMovies(): Movie[] {
+  getItems(): Movie[] {
     return this.movies();
   }
 
-  addMovie(title: string, year: number, rating: number): void {
+  getItemById(id: number): Movie | undefined {
+    return this.movies().find(movie => movie.id === id);
+  }
+
+  addItem(movie: Omit<Movie, 'id'>): void {
     const currentMovies = this.movies();
 
     const newId = currentMovies.length > 0
@@ -46,17 +50,9 @@ export class MovieService {
 
     const newMovie: Movie = {
       id: newId,
-      title: title,
-      year: year,
-      rating: rating
+      ...movie
     };
 
     this.movies.update(movies => [...movies, newMovie]);
-  }
-
-  removeMovie(id: number): void {
-    this.movies.update(movies =>
-      movies.filter(movie => movie.id !== id)
-    );
   }
 }

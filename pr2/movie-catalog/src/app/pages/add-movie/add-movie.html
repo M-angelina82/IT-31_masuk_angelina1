@@ -1,0 +1,91 @@
+```html
+<h1>Додати фільм</h1>
+
+<form #itemForm="ngForm" (ngSubmit)="addItem(itemForm)">
+
+  <div>
+    <label for="title">Назва фільму:</label>
+    <input
+      id="title"
+      name="title"
+      [(ngModel)]="title"
+      #titleRef="ngModel"
+      required
+      minlength="3"
+      maxlength="50"
+    >
+
+    <div *ngIf="submitted && titleRef.errors">
+      <p *ngIf="titleRef.errors['required']">
+        Введіть назву фільму.
+      </p>
+
+      <p *ngIf="titleRef.errors['minlength']">
+        Назва повинна містити мінімум 3 символи.
+      </p>
+
+      <p *ngIf="titleRef.errors['maxlength']">
+        Назва повинна містити максимум 50 символів.
+      </p>
+    </div>
+  </div>
+
+  <br>
+
+  <div>
+    <label for="director">Режисер:</label>
+    <input
+      id="director"
+      name="director"
+      [(ngModel)]="director"
+      #directorRef="ngModel"
+      required
+      minlength="3"
+      maxlength="50"
+    >
+
+    <div *ngIf="submitted && directorRef.errors">
+      <p *ngIf="directorRef.errors['required']">
+        Введіть ім'я режисера.
+      </p>
+
+      <p *ngIf="directorRef.errors['minlength']">
+        Ім'я режисера повинно містити мінімум 3 символи.
+      </p>
+
+      <p *ngIf="directorRef.errors['maxlength']">
+        Ім'я режисера повинно містити максимум 50 символів.
+      </p>
+    </div>
+  </div>
+
+  <br>
+
+  <div>
+    <label for="description">Опис:</label>
+    <textarea
+      id="description"
+      name="description"
+      [(ngModel)]="description"
+      #descriptionRef="ngModel"
+      required
+      minlength="10"
+    ></textarea>
+
+    <div *ngIf="submitted && descriptionRef.errors">
+      <p *ngIf="descriptionRef.errors['required']">
+        Введіть опис фільму.
+      </p>
+
+      <p *ngIf="descriptionRef.errors['minlength']">
+        Опис повинен містити мінімум 10 символів.
+      </p>
+    </div>
+  </div>
+
+  <br>
+
+  <button type="submit">Додати фільм</button>
+
+</form>
+```

@@ -1,10 +1,11 @@
+```html
 <h1>Список фільмів</h1>
 
 <div *ngFor="let movie of movies">
   <h2>{{ movie.title }}</h2>
 
-  <p>Рік: {{ movie.year }}</p>
-  <p>Рейтинг: {{ movie.rating }}/10</p>
+  <p>Режисер: {{ movie.director }}</p>
+  <p>Опис: {{ movie.description }}</p>
 
   <a [routerLink]="['/movie', movie.id]">
     Переглянути деталі
@@ -12,3 +13,4 @@
 
   <hr>
 </div>
+```
