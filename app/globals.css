@@ -157,3 +157,179 @@ button:disabled {
   color: #15803d;
   font-weight: 600;
 }
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #222;
+  background: #f5f7fb;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 8%;
+  background: #1e293b;
+  color: white;
+}
+
+.logo {
+  color: white;
+  font-size: 25px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.header nav {
+  display: flex;
+  gap: 25px;
+}
+
+.header nav a {
+  color: white;
+  text-decoration: none;
+}
+
+.header nav a:hover {
+  color: #93c5fd;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.home {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.home h1 {
+  font-size: 38px;
+}
+
+.home p {
+  margin-bottom: 30px;
+  color: #64748b;
+}
+
+.button {
+  display: inline-block;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 7px;
+  background: #2563eb;
+  color: white;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #1d4ed8;
+}
+
+.search {
+  width: 100%;
+  padding: 13px;
+  margin: 20px 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 16px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.product {
+  padding: 18px;
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 2px 8px #00000010;
+}
+
+.product img {
+  width: 100%;
+  height: 170px;
+  object-fit: contain;
+}
+
+.product h2 {
+  font-size: 18px;
+}
+
+.product p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.product strong {
+  color: #2563eb;
+  font-size: 18px;
+}
+
+.order-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 550px;
+  margin-top: 25px;
+  padding: 25px;
+  background: white;
+  border-radius: 10px;
+}
+
+.order-form input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 16px;
+}
+
+.order-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error {
+  color: #dc2626;
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+
+.success {
+  color: #15803d;
+  font-weight: bold;
+}
+
+.footer {
+  padding: 25px;
+  text-align: center;
+  color: #64748b;
+}
+
+@media (max-width: 600px) {
+  .header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .header nav {
+    gap: 15px;
+  }
+
+  .home h1 {
+    font-size: 28px;
+  }
+}

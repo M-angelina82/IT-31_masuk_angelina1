@@ -1,16 +1,11 @@
-﻿import RequestForm from "./components/RequestForm";
+﻿import Link from "next/link";
 
 export default function Home() {
   return (
-    <main style={{
-      maxWidth: "600px",
-      margin: "50px auto",
-      padding: "30px",
-      fontFamily: "Arial, sans-serif"
-    }}>
-      <h1>Запис на консультацію</h1>
-      <p>Заповніть форму, щоб надіслати запит викладачу.</p>
-      <RequestForm />
+    <main className="container home">
+      <h1>Ласкаво просимо до Shop!</h1>
+      <p>Переглядайте товари, знаходьте потрібне та оформлюйте замовлення онлайн.</p>
+      <Link href="/catalog" className="button">Перейти до каталогу</Link>
     </main>
   );
 }

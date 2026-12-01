@@ -2,48 +2,46 @@
 
 import { z } from "zod";
 
-const schema = z.object({
+const orderSchema = z.object({
   fullName: z.string().trim().min(2, "Введіть мінімум 2 символи"),
-  email: z.email("Введіть коректну email-адресу"),
-  topic: z.enum(["HTML", "CSS", "Next.js"], {
-    error: "Оберіть тему консультації",
-  }),
-  details: z.string().trim().min(10, "Введіть мінімум 10 символів"),
+  email: z.email("Введіть правильну email-адресу"),
+  product: z.string().trim().min(2, "Вкажіть назву товару"),
+  quantity: z.coerce.number().int().min(1, "Мінімум 1 товар").max(100, "Максимум 100 товарів"),
 });
 
-export type FormState = {
+export type OrderState = {
   success: boolean;
   message: string;
   errors: {
     fullName?: string[];
     email?: string[];
-    topic?: string[];
-    details?: string[];
+    product?: string[];
+    quantity?: string[];
   };
 };
 
-export async function submitRequest(
-  _prev: FormState,
+export async function submitOrder(
+  _prevState: OrderState,
   formData: FormData
-): Promise<FormState> {
-  const result = schema.safeParse({
+): Promise<OrderState> {
+  const result = orderSchema.safeParse({
     fullName: formData.get("fullName"),
     email: formData.get("email"),
-    topic: formData.get("topic"),
-    details: formData.get("details"),
+    product: formData.get("product"),
+    quantity: formData.get("quantity"),
   });
 
   if (!result.success) {
     return {
       success: false,
-      message: "Виправте помилки у формі",
+      message: "Перевірте правильність заповнення полів",
       errors: z.flattenError(result.error).fieldErrors,
     };
   }
 
   return {
     success: true,
-    message: "Запит на консультацію перевірено!",
+    message: "Замовлення успішно оформлено!",
     errors: {},
   };
 }
